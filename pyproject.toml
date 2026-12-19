@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ccam"
+version = "0.1.0"
+description = "Configure and read out C-Cam BCi4 USB cameras on macOS and Linux"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Bjoern Heller" }]
+dependencies = ["pyusb>=1.2", "numpy>=1.21", "Pillow>=9"]
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.5"]
+live = ["PySide6-Essentials>=6.5"]
+test = ["pytest>=7"]
+
+[project.scripts]
+ccam = "ccam.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ccam = ["logic/*.ttb"]

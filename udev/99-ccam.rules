@@ -1,0 +1,3 @@
+# C-Cam BCi4 / BCUSB camera: allow users in group "plugdev" to access it.
+# Install: sudo cp 99-ccam.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+SUBSYSTEM=="usb", ATTR{idVendor}=="1593", ATTR{idProduct}=="0000", MODE="0660", GROUP="plugdev", TAG+="uaccess"
